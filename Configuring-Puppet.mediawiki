@@ -1,0 +1,9 @@
+In order to use SENC as your external node classifier, you will need to configure the puppet master to actually look at it.
+
+To do this add the following line to your puppet.conf file under the [master] section:
+    [master]
+    ...
+    external_nodes = <install path>/senc
+    ...
+
+As a personal preference I tend to store the senc script and its required sub-folders in a directory called senc in the same location where I store the top level folders for my puppet code and hiera data, but it can be placed anywhere.
