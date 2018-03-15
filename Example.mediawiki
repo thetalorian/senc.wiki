@@ -1,0 +1,34 @@
+Let's take a look at some quick example files to fully explain how SENC compiles information between groups and node files.
+
+Node file for myexamplenode:
+    groups:
+      - exampleproject.web
+      - environment.production
+
+Group file exampleproject:
+    parameters:
+      producttype: Example
+      component: server
+
+Group file exampleproject.web:
+    classes:
+      - exampleproject::web
+    parameters:
+      component: web server
+    groups:
+      - exampleproject
+
+Group file for environment.production:
+    parameters:
+      environment: production
+
+In this example, when puppet asks SENC for the classification of a node with the hostname "myexamplenode", it will return the following yaml:
+    ---
+    classes:
+      - exampleproject::web
+    parameters:
+      producttype: Example
+      component: web server
+      environment: production
+
+SENC strips out all of the group information and compiles a proper list of classes and parameters for puppet to use, working from least to most specific. Notice that the node file *only* contains groups in this case. A specific node can contain classes or parameters that are unique to it, but in most cases it is preferable to leave that up to the groups. Each of the web servers for project Example can use these same two groups. By putting the environment into a separate group file we allow the node definition to pull in the right environment variable for each node (and by doing this in a group we can add any other environment specific variables we need easily). The "component" variable from group exampleproject is overwritten by the same variable in the more specific exampleproject.web group, but the producttype variable carries over, which is useful if you have a setting that applies to all nodes in the subgroups. (For example, the producttype variable here could be used to modify the MOTD of all of the related systems, including the web nodes, database nodes, etc.)
