@@ -1,0 +1,15 @@
+With some extra configuration, SENC can also pull group assignments from AWS tags. This is an expansion of the name based pattern matching, and only occurs if the node does not have its classification explicitly defined in the nodes folder.
+
+==Configuration==
+In order to use AWS tags to assign groups to nodes you will need a couple of things:
+*The node running senc (generally the puppet master) must also have the AWS CLI installed. Look [https://docs.aws.amazon.com/cli/latest/userguide/installing.html here] for details.
+*The user running senc must have the authorization and region configured. (See configuration at previous link)
+*You must have an 'aws' file, in YAML format located in the same folder as the senc script.
+The aws file should contain the following information:
+    ---
+    cli: <path to the cli, including binary. Use 'which aws' to get this.>
+    tag: <your aws tag>
+You can use any tag you want, but something obvious like "puppetgroups" is a good choice.
+
+==Usage==
+The AWS tag lookup will occur for any node that has the AWS instance id in its hostname and a tag with the name you specify in the aws file. The value for this tag should be a comma separated list of any groups you want assigned to that node. Tags can be applied directly, or through an auto-scaling group.
