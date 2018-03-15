@@ -1,0 +1,16 @@
+Group files should be written in YAML format and follow the same structure as node files. They should be stored in a folder called "groups" located in the same location as the base senc script. Group files are the primary time-saving feature of SENC, as they allow specific configurations to be reused on multiple nodes.
+Information in group files is cascaded when they are merged together, with more specific group files overriding information in less specific files while also adding to them.
+== Group File Format ==
+    classes:
+      - class1
+      - class2
+    parameters:
+      param1: value1
+      param2: value2
+    groups:
+      - group1
+      - group2
+*classes - A YAML array of classes to include on nodes in this group
+*parameters - A YAML hash of variables to set for nodes in this group
+*groups - A YAML array of other groups that are also included when using this group
+Any of these may be omitted if they are not needed.
