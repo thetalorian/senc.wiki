@@ -12,6 +12,6 @@ Node files should have the following syntax:
       - group1
       - group2
 The elements are:
-classes - A YAML array of any puppet classes you want directly assigned to the node.
-parameters - A YAML hash of top-level puppet variables you wish to set for the node.
-groups - A YAML array of SENC group names you wish to expand.
+*classes - A YAML array of any puppet classes you want directly assigned to the node.
+*parameters - A YAML hash of top-level puppet variables you wish to set for the node.
+*groups - A YAML array of SENC group names you wish to expand.
