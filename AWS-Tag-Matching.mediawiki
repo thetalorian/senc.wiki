@@ -13,3 +13,5 @@ You can use any tag you want, but something obvious like "puppetgroups" is a goo
 
 ==Usage==
 The AWS tag lookup will occur for any node that has the AWS instance id in its hostname and a tag with the name you specify in the aws file. The value for this tag should be a comma separated list of any groups you want assigned to that node. Tags can be applied directly, or through an auto-scaling group.
+
+Note that this will work in addition to any name based matches defined in the "matches" file.
