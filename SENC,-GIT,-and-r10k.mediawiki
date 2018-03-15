@@ -1,0 +1,12 @@
+In order to really use SENC you will need to add a wide variety of group and node files to suit your environment. Because the bulk of SENC lies in these files, you will want to create your own local repository to hold them. With that in mind, it is not recommended to clone this repository, you should instead simply download the senc script and the starting example files and use that to start your own SENC repository to gain version control over your assignments.
+
+==r10k==
+If you are using r10k to manage your puppet code and data, why not include your node classification as well?
+
+Add your local git repository to your r10k.yaml file:
+    :sources:
+      senc:
+        basedir: /etc/puppetlabs/senc
+        remote: <Your SENC repository>
+
+This will allow you to automatically keep your classifications up to date and under version control. You may need to adjust your external_nodes definition in puppet.conf to account for the branch name appearing in the path, but otherwise this works well.
